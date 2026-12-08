@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Arreglo - Isaac Betun</title>
+    <script src="06_crud_arreglo_mp_betun_isaac.js" defer></script>
+
+</head>
+<body>
+    <h1> REGISTRO DE LA CARRERA DE LEO MESSI</h1>
+    <p>Autor: Isaac Betun</p>
+    <h2 id="tituloFormulario">Registro de Equipo</h2>
+    <form id="formulario">
+        <input type="text"
+          id="nombre" placeholder="Equipo (ej. Inter Miami)">
+
+        <select id="competicion">
+            <option value="Liga">Liga</option>
+            <option value="Champions League">Champions League</option>
+            <option value="Copa del Mundo">Copa del Mundo</option>
+            <option value="Copa America">Copa America</option>
+        </select>
+
+        <select id="estado">
+            <option value="Campeon">Campeon</option>
+            <option value="Subcampeon">Subcampeon</option>
+            <option value="Eliminado">Eliminado</option>
+        </select>
+
+        <button type="submit" id="guardar">Agregar</button>
+        <button type="button" id="cancelar">cancelar</button>
+    </form>
+    <h2>Titulos Registrados</h2>
+    <h2 id="cantidad">cantidad</h2>
+    <div id="contenedor"></div>
+</body>
+</html>
