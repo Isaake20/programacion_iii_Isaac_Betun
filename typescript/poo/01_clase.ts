@@ -23,6 +23,7 @@ console.log ('Energia del robot:', mazinger.energia);
 
 mazinger.atacar(3000,1000);
 
+
 class BestiaMecanica{
     nombre: string;
     energia: number;
