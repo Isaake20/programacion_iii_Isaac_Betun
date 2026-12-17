@@ -19,6 +19,7 @@ export class UsersService {
     private readonly userRepository: Repository<User>,
   ) {}
 
+  // ── CREATE ──────────────────────────────────────────
   async create(dto: CreateUserDto): Promise<User> {
     const email = dto.email.trim().toLowerCase();
     const username = dto.username.trim();
@@ -39,9 +40,12 @@ export class UsersService {
       role: dto.role ?? 'user',
       isActive: dto.isActive ?? true,
     });
-    return this.guardar(user);
+    const guardado = await this.userRepository.save(user);
+    delete (guardado as Partial<User>).password;
+    return guardado;
   }
 
+  // ── READ ────────────────────────────────────────────
   async findAll(): Promise<User[]> {
     return this.userRepository.find({ order: { createdAt: 'DESC' } });
   }
@@ -54,6 +58,7 @@ export class UsersService {
     return user;
   }
 
+  // ── UPDATE ──────────────────────────────────────────
   async update(id: string, dto: UpdateUserDto): Promise<User> {
     const user = await this.findOne(id);
 
@@ -83,22 +88,24 @@ export class UsersService {
     user.role = dto.role ?? user.role;
     user.isActive = dto.isActive ?? user.isActive;
 
-    return this.guardar(user);
+    const guardado = await this.userRepository.save(user);
+    delete (guardado as Partial<User>).password;
+    return guardado;
   }
 
-  async desactivar(id: string): Promise<User> {
-    const user = await this.findOne(id);
-    user.isActive = false;
-    return this.guardar(user);
-  }
-
+  // ── DELETE ──────────────────────────────────────────
   async remove(id: string): Promise<void> {
     const user = await this.findOne(id);
     await this.userRepository.remove(user);
   }
 
-  /** Guarda y quita la contraseña para que no salga en la respuesta. */
-  private async guardar(user: User): Promise<User> {
+  /**
+   * Mejor que borrar: el usuario queda inactivo y no se pierde
+   * lo que esté relacionado con él, como sus posts.
+   */
+  async desactivar(id: string): Promise<User> {
+    const user = await this.findOne(id);
+    user.isActive = false;
     const guardado = await this.userRepository.save(user);
     delete (guardado as Partial<User>).password;
     return guardado;
